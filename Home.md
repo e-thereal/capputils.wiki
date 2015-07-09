@@ -12,6 +12,6 @@ You need the following additional libraries:
 
 http://capputils.googlecode.com/svn/trunk/capputils/doc/html/index.html
 
-==Related Projects==
+## Related Projects
 
 Gapputils: http://code.google.com/p/gapputils
