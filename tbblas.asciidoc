@@ -1,14 +1,87 @@
 # Introduction
 
-This is going to be the starting point of the tbblas documentation. So far, I'm thinking about a small general tutorial, a list of supported functions and operators and maybe some general note behind the concepts of tbblas. The next step will be to have some deep learning related things.
+The tbblas library provides the multidimenional datatype tensor, which is defined in the header file tbblas/tensor.hpp. In this tutorial, you will learn how to create tensors and how to do some basic operations on them. This tutorial follows mainly the Octave introduction from Andrew Ng's machine learning course on coursera.
 
-Let's see if we can add some example code here:
+Let's start with matrices and some simple operations. In tbblas, a matrix is a two-dimensional tensor. The following code defines a 3x2 matrix A, initializes the matrix with some values and shows the values on the command line.
 
 ```cpp
-typedef tbblas::tensor<float, 2> matrix_t;
-matrix_t A = zeros<float>(3, 3), B = ones<float>(3,3), C;
-C = A + B;
-tbblas_print(C);
+#include <tbblas/tensor.hpp>
+#include <tbblas/io.hpp>
+
+int main() {
+  using namespace tbblas;
+
+  typedef tbblas::tensor<float, 2> matrix_t;
+  matrix_t A(3, 2);
+  A = 1, 2,
+      3, 4,
+      5, 6;
+  tbblas_print(A);
+
+  return 0;
+}
+```
+You can set the values of a matrix directly using the comma notation. However, tbblas can not deduce the dimension of the matrix from this notation. Therefore, it is important to specify the size of the matrix before filling the matrix with values using the comma notation. You can then print the values of the matrix to standard output using tbblas_print(). The previous code produces the following output:
+```
+A = [3x2]
+  1        2
+  3        4
+  5        6
 ```
 
-Let's see how that looks like.
+Similarly, you can create vectors. To be able to differentiate between row and column vectors, vectors are treated as 2D matrices in tbblas. The following code creates a 1x3 row vector containing the values 1 to 3.
+```cpp
+matrix_t v(1,3);
+v = 1, 2, 3;
+tbblas_print(v);
+```
+Output:
+```
+v = [1x3]
+  1    2    3
+```
+
+You create a column vector by specifying the according dimension during the initialization of the vector.
+```cpp
+matrix_t v(3,1);
+v = 1, 2, 3;
+tbblas_print(v);
+```
+Output:
+```
+v = [3x1]
+  1
+  2
+  3
+```
+Here is another way to initialize a matrix. It creates a 2x3 matrix that is the matrix of all ones.
+```cpp
+#include <tbblas/tensor.hpp>
+#include <tbblas/ones.hpp>
+#include <tbblas/io.hpp>
+
+int main() {
+  using namespace tbblas;
+  typedef tensor<float, 2> matrix_t;
+  matrix_t A = ones(2,3);
+  tbblas_print(A);
+  return 0;
+}
+```
+Output:
+```
+A = [2x3]
+  1  1  1
+  1  1  1
+```
+Likewise, we can create a 2x3 matrix with all twos as follows
+```cpp
+matrix_t C = 2 * ones(2, 3);
+tbblas_print(C);
+```
+Output:
+```
+C = [2x3]
+  2  2  2
+  2  2  2
+```
