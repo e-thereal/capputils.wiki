@@ -85,3 +85,44 @@ C = [2x3]
   2  2  2
   2  2  2
 ```
+There's a way to get a random matrix as well.
+```cpp
+#include <tbblas/tensor.hpp>
+#include <tbblas/io.hpp>
+#include <tbblas/random.hpp>
+int main() {
+	using namespace tbblas;
+	typedef random_tensor2<float, 2, false, uniform<float> > urand_t;
+	typedef random_tensor2<float, 2, false, normal<float> > nrand_t;
+	typedef tensor<float, 2, false> matrix_t;
+
+	urand_t U(1,3);
+	tbblas_print(U());
+	nrand_t N(2,3);
+	tbblas_print(N());
+}
+```
+Output:
+```
+U() = [1 x 3]
+    0.67479    0.075401      0.9957 
+
+N() = [2 x 3]
+    -0.8756      0.8603  -0.0030155 
+   -0.14155     -2.1047   -0.092812 
+```
+Actually, random matrix U and N use different random distributions, which are uniform distribution and normal distribution. Every element in a random matrix is assigned value independently according to specific distribution. In tbblas, uniform distribution is designed to take value randomly from 0 to 1 with the same probability and normal distribution takes 0 as mean value and 1 as standard deviation.
+
+It is also possible to get another set of random values in the same matrix. But do remember that every time when we restart the executable file, the random result that we get will be the same as before. So it's not possible if you want to get a new random matrix by restarting the executable file.
+```cpp
+tbblas_print(U());
+tbblas_print(U()); 
+```
+Output:
+```
+U() = [1 x 3]
+    0.67479    0.075401      0.9957 
+
+U() = [1 x 3]
+    0.41546     0.11232     0.69821 
+```
