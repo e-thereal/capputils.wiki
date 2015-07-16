@@ -329,3 +329,45 @@ C = [2 x 3]
           1           2           3 
           4           5           6 
 ```
+There are also some operations such as scalar addition and transposition``` trans() ```.
+```cpp
+matrix_t C;
+C = A + 1;
+tbblas_print(C);
+
+matrix_t D = trans(C);
+tbblas_print(D);
+```
+``` max() ``` and ``` min() ```has the same parameter list, with the only difference that one is for maximum value and one is for minimum value. 
+```cpp
+matrix_t A(2,3);
+A = -1,-2,-3,
+     4, 5, 6;
+matrix_t B(2,3);
+B = 1, 2, 3,
+    3, 4, 5;
+	
+matrix_t C = max(A, B);
+float D = max(A);
+tbblas_print(C);
+tbblas_print(D);
+std::cout << "=========================\n";	
+C = min(A, B);
+D = min(A);
+tbblas_print(C);
+tbblas_print(D);
+```
+Output:
+```
+C = [2 x 3]
+          1           2           3 
+          4           5           6 
+
+D = 6
+=========================
+C = [2 x 3]
+         -1          -2          -3 
+          3           4           5 
+
+D = -3
+```
