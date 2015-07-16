@@ -95,17 +95,17 @@ There's a way to get a random matrix as well.
 #include <tbblas/io.hpp>
 #include <tbblas/random.hpp>
 int main() {
-	using namespace tbblas;
-	typedef random_tensor2<float, 2, false, uniform<float> > urand_t;
-	typedef random_tensor2<float, 2, false, normal<float> > nrand_t;
-	typedef tensor<float, 2, false> matrix_t;
+  using namespace tbblas;
+  typedef random_tensor2<float, 2, false, uniform<float> > urand_t;
+  typedef random_tensor2<float, 2, false, normal<float> > nrand_t;
+  typedef tensor<float, 2, false> matrix_t;
 
-	urand_t U(1,3);
-	tbblas_print(U());
-	nrand_t N(2,3);
-	tbblas_print(N());
+  urand_t U(1,3);
+  tbblas_print(U());
+  nrand_t N(2,3);
+  tbblas_print(N());
 
-        return 0;
+  return 0;
 }
 ```
 Output:
@@ -190,13 +190,14 @@ Output:
 ```
 size = 2 3
 ```
-2.*Move Data Around*
+2.*Moving Data Around*
 
 In tbblas, there's a way to load and store data in binary format, which is available to tensor type. You should notice that ``` matrix_t ``` is just a two-dimensional case of tensor.
 ```cpp
 #include <tbblas/serialize.hpp>
 ...
-A = 1,2,3,4,5,6;
+A = 1,2,3,
+    4,5,6;
 std::string filename = "I am a file";
 serialize(A, filename); //Write data into a binary file
 matrix_t B;
@@ -244,7 +245,8 @@ B = [2 x 1]
 You can even assign value to part of the matrix.
 ```cpp
 matrix_t A(2,3);
-A = 1,2,3,4,5,6;
+A = 1,2,3,
+    4,5,6;
 matrix_t B(3,3);
 B = ones<float>(3,3);
 
@@ -262,3 +264,27 @@ B = [3 x 3]
 3.*Computing Data*
 
 Now you know how to load and save data in tbblas, put your data into matrices, etc. In this section, we'll introduce how to do computational operations on data.
+
+Matrix multiplication and element-wise multiplication are all available for matrices. 
+```cpp
+#include <tbblas/tensor.hpp>
+#include <tbblas/io.hpp>
+#include <tbblas/ones.hpp>
+#include <tbblas/prod.hpp>
+int main() {
+  using namespace tbblas;
+
+  typedef tbblas::tensor<float, 2, true> gmatrix_t;
+  gmatrix_t A(2, 3);
+  A = 1,2,3,
+      4,5,6;
+  gmatrix_t B = ones<float>(3,1);
+
+  gmatrix_t C = prod(A, B);
+  tbblas_print(C);
+
+  return 0;
+}
+```
+For now, tbblas only supports GPU mode matrix to do prod(). The variable which decides on whether a matrix is stored in GPU or CPU is the third parameter in tensor, the bool parameter. True stands for GPU mode and false or no third parameter stands for CPU mode.
+ 
