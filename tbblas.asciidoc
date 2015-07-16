@@ -287,4 +287,10 @@ int main() {
 }
 ```
 For now, tbblas only supports GPU mode matrix to do prod(). The variable which decides on whether a matrix is stored in GPU or CPU is the third parameter in tensor, the bool parameter. True stands for GPU mode and false or no third parameter stands for CPU mode.
- 
+
+Output:
+```
+C = [2 x 1]
+          6 
+         15 
+```
