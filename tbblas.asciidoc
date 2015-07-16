@@ -54,7 +54,7 @@ v = [3x1]
   2
   3
 ```
-Here is another way to initialize a matrix. It creates a 2x3 matrix that is the matrix of all ones.
+Here is another way to initialize a matrix. It creates a 2x3 matrix that is the matrix of all ones and zeros() works the same way as ones() except that all elements in matrix are zero.
 ```cpp
 #include <tbblas/tensor.hpp>
 #include <tbblas/ones.hpp>
@@ -63,11 +63,13 @@ Here is another way to initialize a matrix. It creates a 2x3 matrix that is the 
 int main() {
   using namespace tbblas;
   typedef tensor<float, 2> matrix_t;
-  matrix_t A = ones(2,3);
+  matrix_t A = ones<float>(2,3);
   tbblas_print(A);
   return 0;
 }
 ```
+The ```<float>``` beside ```ones``` is actually specifying the type of a single element.
+
 Output:
 ```
 A = [2x3]
@@ -100,6 +102,8 @@ int main() {
 	tbblas_print(U());
 	nrand_t N(2,3);
 	tbblas_print(N());
+
+        return 0;
 }
 ```
 Output:
@@ -113,7 +117,7 @@ N() = [2 x 3]
 ```
 Actually, random matrix U and N use different random distributions, which are uniform distribution and normal distribution. Every element in a random matrix is assigned value independently according to specific distribution. In tbblas, uniform distribution is designed to take value randomly from 0 to 1 with the same probability and normal distribution takes 0 as mean value and 1 as standard deviation.
 
-It is also possible to get another set of random values in the same matrix. But do remember that every time when we restart the executable file, the random result that we get will be the same as before. So it's not possible if you want to get a new random matrix by restarting the executable file.
+It is also possible to get another set of random values in the same matrix. But do remember that every time when you restart the executable file, the random result that we get will be the same as before. So it's not possible if you want to get a new random matrix by restarting the executable file.
 ```cpp
 tbblas_print(U());
 tbblas_print(U()); 
@@ -125,4 +129,49 @@ U() = [1 x 3]
 
 U() = [1 x 3]
     0.41546     0.11232     0.69821 
+```
+In addition, if you want to get the same value as the last random matrix, you just need to pass a bool parameter with the value of false into it.
+```cpp
+tbblas_print(U());
+tbblas_print(U(false)); 
+```
+Output:
+```
+U() = [1 x 3]
+    0.67479    0.075401      0.9957 
+
+U(false) = [1 x 3]
+    0.67479    0.075401      0.9957 
+```
+you can also assign the random matrix to an ordinary matrix.
+```cpp
+matrix_t A = U();
+tbblas_print(A);
+```
+In this way of initializing, the size of A will be automatically changed to the size of U.
+
+Output:
+```
+A = [1 x 3]
+    0.67479    0.075401      0.9957 
+```
+We could also get an identity matrix.
+```cpp
+#include <tbblas/identity.hpp>
+...
+
+matrix_t A(5,5);
+A = identity<float>(5);
+tbblas_print(A);
+...
+
+```
+Output:
+```
+A = [5 x 5]
+          1           0           0           0           0 
+          0           1           0           0           0 
+          0           0           1           0           0 
+          0           0           0           1           0 
+          0           0           0           0           1 
 ```
