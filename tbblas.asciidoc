@@ -283,6 +283,10 @@ int main() {
   gmatrix_t C = prod(A, B);
   tbblas_print(C);
 
+  B = 2 * ones<float>(2,3);
+  C = A * B;
+  tbblas_print(C);
+
   return 0;
 }
 ```
@@ -293,4 +297,8 @@ Output:
 C = [2 x 1]
           6 
          15 
+
+C = [2 x 3]
+          2           4           6 
+          8          10          12 
 ```
