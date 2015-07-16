@@ -265,7 +265,7 @@ B = [3 x 3]
 
 Now you know how to load and save data in tbblas, put your data into matrices, etc. In this section, we'll introduce how to do computational operations on data.
 
-Matrix multiplication and element-wise multiplication are all available for matrices. 
+Matrix multiplication and element-wise multiplication are all available for matrices.``` prod() ```is for matrix multiplication and``` * ```is for element-wise multiplication.
 ```cpp
 #include <tbblas/tensor.hpp>
 #include <tbblas/io.hpp>
@@ -290,7 +290,7 @@ int main() {
   return 0;
 }
 ```
-For now, tbblas only supports GPU mode matrix to do prod(). The variable which decides on whether a matrix is stored in GPU or CPU is the third parameter in tensor, the bool parameter. True stands for GPU mode and false or no third parameter stands for CPU mode.
+For now, tbblas only supports GPU mode matrix to do``` prod() ```. The variable which decides on whether a matrix is stored in GPU or CPU is the third parameter in tensor, the bool parameter. True stands for GPU mode and false or no third parameter stands for CPU mode.
 
 Output:
 ```
@@ -301,4 +301,31 @@ C = [2 x 1]
 C = [2 x 3]
           2           4           6 
           8          10          12 
+```
+There are some other element-wise operations as well. Like``` / ```,``` abs() ``` for getting absolute value,``` exp() ``` for getting the base _e_ exponentiation of these elements,``` log() ``` for logarithm and so on.
+
+Let's take``` / ``` and ``` abs() ```for instance.
+```cpp
+#include <tbblas/math.hpp>
+...
+matrix_t A(2,3);
+A = -1,-2,-3,
+    4, 5, 6;
+matrix_t B = 2 * ones<float>(2,3);
+matrix_t C = A / B;
+tbblas_print(C);
+
+C = abs(A);
+tbblas_print(C);
+...
+```
+Output:
+```
+C = [2 x 3]
+       -0.5          -1        -1.5 
+          2         2.5           3 
+
+C = [2 x 3]
+          1           2           3 
+          4           5           6 
 ```
