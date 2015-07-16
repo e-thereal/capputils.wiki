@@ -68,7 +68,7 @@ int main() {
   return 0;
 }
 ```
-The ```<float>``` beside ```ones``` is actually specifying the type of a single element.
+The ``` <float> ``` beside ``` ones ``` is actually specifying the type of a single element.
 
 Output:
 ```
@@ -159,12 +159,10 @@ We could also get an identity matrix.
 ```cpp
 #include <tbblas/identity.hpp>
 ...
-
 matrix_t A(5,5);
 A = identity<float>(5);
 tbblas_print(A);
 ...
-
 ```
 Output:
 ```
@@ -174,4 +172,38 @@ A = [5 x 5]
           0           0           1           0           0 
           0           0           0           1           0 
           0           0           0           0           1 
+```
+Let's build a matrix A, with dimension 2 x 3. We can return its size using ``` size() ``` and it actually introduces another type``` sequence<T,dim> ``` for storing 1-D vector.
+```cpp
+#include <tbblas/sequence.hpp>
+...
+typedef sequence<int, 2> dim_t;
+...
+matrix_t A(2,3);
+dim_t size = A.size();
+tbblas_print(size);
+...
+```
+Output:
+```
+size = 2 3
+```
+In tbblas, there's a way to load and store data in binary format, which is available to tensor type. You should notice that ``` matrix_t ``` is just a two-dimensional case of tensor.
+```cpp
+#include <tbblas/serialize.hpp>
+...
+A = 1,2,3,4,5,6;
+std::string filename = "I am a file";
+serialize(A, filename); //Write data into a binary file
+matrix_t B;
+deserialize(filename, B); //Read data from a binary file
+tbblas_print(B);
+```
+You could see that B is automatically resized to the size of A.
+
+Output:
+```
+B = [2 x 3]
+          1           2           3 
+          4           5           6 
 ```
