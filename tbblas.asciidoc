@@ -436,7 +436,8 @@ F = [2 x 3]
 Operations``` sum() ```can be used for adding all elements of a matrix all adding all elements along one specific dimension. ``` floor() ``` is used for rounding value downwards to the nearest integer.(This name is actually a little bit confusing)
 
 ```cpp
-#include <tbblas/math.cpp>
+#include <tbblas/sum.hpp>
+#include <tbblas/math.hpp>
 #include <tbblas/arithmetic.hpp>
 ...
 matrix_t A(2,3);
