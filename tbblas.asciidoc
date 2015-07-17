@@ -119,6 +119,7 @@ N() = [2 x 3]
 ```
 Actually, random matrix U and N use different random distributions, which are uniform distribution and normal distribution. Every element in a random matrix is assigned value independently according to specific distribution. In tbblas, uniform distribution is designed to take value randomly from 0 to 1 with the same probability and normal distribution takes 0 as mean value and 1 as standard deviation.
 
+
 It is also possible to get another set of random values in the same matrix. But do remember that every time when you restart the executable file, the random result that we get will be the same as before. So it's not possible if you want to get a new random matrix by restarting the executable file.
 ```cpp
 tbblas_print(U());
@@ -269,6 +270,7 @@ B = [3 x 3]
 
 Now you know how to load and save data in tbblas, put your data into matrices, etc. In this section, we'll introduce how to do computational operations on data.
 
+
 Matrix multiplication and element-wise multiplication are all available for matrices.``` prod() ```is for matrix multiplication and``` * ```is for element-wise multiplication.
 ```cpp
 #include <tbblas/tensor.hpp>
@@ -307,6 +309,7 @@ C = [2 x 3]
           8          10          12 
 ```
 There are some other element-wise operations as well. Like``` / ```,``` abs() ``` for getting absolute value,``` exp() ``` for getting the base _e_ exponentiation of these elements,``` log() ``` for logarithm and so on.
+
 
 Let's take``` / ``` and ``` abs() ```for instance.
 ```cpp
@@ -508,4 +511,5 @@ F = [1 x 3]
 ```
 There are many other operations in tbblas and it would be too long for an introduction if we introduce all of them. The rest of them are left for you to discover and learn on your own in the sampling code and function list.
 
-In tbblas, the most important concept is Expression, Proxy, Operation and Tensor. There are also other types like sequence and complex which are used for some particular uses. Among the four concepts, tensor is the only one for which data memory is allocated. Expression, Proxy and Operation can be considered as some definitions on how to operate on Tensor. Only if a concept is assigned to a tensor, new memory will be allocated for it. In the function list, there are some detailed instructions on which concept can be used in which function. 
+
+In tbblas, the most important concepts are Expression, Proxy, Operation and Tensor. There are also other types like sequence and complex which are used for some particular uses. Among the four concepts, tensor is the only one for which data memory is allocated. Expression, Proxy and Operation can be considered as some definitions on how to operate on Tensor. Only if a concept is assigned to a tensor, new memory will be allocated for it. In the function list, there are some detailed instructions on which concept can be used in which function. 
