@@ -338,7 +338,9 @@ tbblas_print(C);
 matrix_t D = trans(C);
 tbblas_print(D);
 ```
-``` max() ``` and ``` min() ```has the same parameter list, with the only difference that one is for maximum value and one is for minimum value. 
+
+Operations ``` max() ``` and ``` min() ```have the same parameter list, with the only difference that one is for maximum value and one is for minimum value. 
+
 ```cpp
 matrix_t A(2,3);
 A = -1,-2,-3,
