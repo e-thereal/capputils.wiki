@@ -388,6 +388,8 @@ E = [2 x 3]
 ```
 In tbblas, you could also do element-wise logical operations like ``` == ```, ``` > ```, ``` < ```, ``` > = ```,``` <= ```, ``` != ``` and so on. Both sides of these operators can be matrix or scalar.
 ```cpp
+#include <tbblas/comparisions.hpp>
+...
 matrix_t A(2,3);
 A = -3,-2,-1,
      4, 5, 6;
@@ -404,6 +406,7 @@ tbblas_print(C);
 tbblas_print(D);
 tbblas_print(E);
 tbblas_print(F);
+...
 ```
 Output:
 ```
@@ -423,4 +426,38 @@ F = [2 x 3]
           1           1           1 
           0           1           1 
 ```
+Operations``` sum() ```can be used for adding all elements of a matrix all adding all elements along one specific dimension. ``` floor() ``` is used for rounding value downwards to the nearest integer.(This name is actually a little bit confusing)
 
+```cpp
+#include <tbblas/math.cpp>
+...
+matrix_t A(2,3);
+A = -3,-2,-1,
+     4, 5, 6;
+
+float C = sum(A);
+matrix_t D = sum(A, 0);
+matrix_t E = sum(A, 1);
+matrix_t F = floor(A + 0.1f);
+
+tbblas_print(C);
+tbblas_print(D);
+tbblas_print(E);
+tbblas_print(F);
+```
+You could see that``` sum(A,0) ```is suming all elements along column and``` sum(A, 1) ``` is along row.
+
+Output:
+```
+C = 9
+D = [1 x 3]
+          1           3           5 
+
+E = [2 x 1]
+         -6 
+         15 
+
+F = [2 x 3]
+         -3          -2          -1 
+          4           5           6 
+```
