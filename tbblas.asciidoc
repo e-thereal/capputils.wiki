@@ -226,10 +226,14 @@ A[seq(0,0), seq(2,2)] = [2 x 2]
 ```
 There are also some simple ways to extract the whole row or column from orginal matrix.
 ```cpp
+#include <tbblas/row.hpp>
+#include <tbblas/column.hpp>
+...
 tbblas_print(row(A,0));
 matrix_t B;
 B = column(A,0);
 tbblas_print(B);
+...
 ```
 The second parameter of``` row() ```or``` column() ```is the index number of the row or column you want to extract.
 
@@ -470,3 +474,38 @@ F = [2 x 3]
          -3          -2          -1 
           4           5           6 
 ```
+There're also some ways to flip the whole matrix or flip only its specific dimension.
+```cpp
+#include <tbblas/flip.hpp>
+#include <tbblas/row.hpp>
+...
+matrix_t C = flip(A);
+matrix_t D = flip(row(A,1));
+matrix_t E = flip(A,0); //only flip the 1st dimension
+matrix_t F = flip(row(A,1),1); //only flip the 2nd dimension
+
+tbblas_print(C);
+tbblas_print(D);
+tbblas_print(E);
+tbblas_print(F);
+...
+```
+Output:
+```
+C = [2 x 3]
+          6           5           4 
+         -1          -2          -3 
+
+D = [1 x 3]
+          6           5           4 
+
+E = [2 x 3]
+          4           5           6 
+         -3          -2          -1 
+
+F = [1 x 3]
+          6           5           4 
+```
+There are many other operations in tbblas and it would be too long for an introduction if we introduce all of them. The rest of them are left for you to discover and learn on your own in the sampling code and function list.
+
+In tbblas, the most important concept is Expression, Proxy, Operation and Tensor. There are also other types like sequence and complex which are used for some particular uses. Among the four concepts, tensor is the only one for which data memory is allocated. Expression, Proxy and Operation can be considered as some definitions on how to operate on Tensor. Only if a concept is assigned to a tensor, new memory will be allocated for it. In the function list, there are some detailed instructions on which concept can be used in which function. 
