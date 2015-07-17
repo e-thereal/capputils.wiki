@@ -349,13 +349,17 @@ B = 1, 2, 3,
 	
 matrix_t C = max(A, B);
 float D = max(A);
+matrix_t E = max(A, 0);
 tbblas_print(C);
 tbblas_print(D);
+tbblas_print(E);
 std::cout << "=========================\n";	
 C = min(A, B);
 D = min(A);
+E = min(A, 0);
 tbblas_print(C);
 tbblas_print(D);
+tbblas_print(E);
 ```
 Output:
 ```
@@ -364,10 +368,57 @@ C = [2 x 3]
           4           5           6 
 
 D = 6
+E = [2 x 3]
+          0           0           0 
+          4           5           6 
+
 =========================
 C = [2 x 3]
          -1          -2          -3 
           3           4           5 
 
 D = -3
+E = [2 x 3]
+         -1          -2          -3 
+          0           0           0 
+
+
 ```
+In tbblas, you could also do element-wise logical operations like ``` == ```, ``` > ```, ``` < ```, ``` > = ```,``` <= ```, ``` != ``` and so on. Both sides of these operators can be matrix or scalar.
+```cpp
+matrix_t A(2,3);
+A = -3,-2,-1,
+     4, 5, 6;
+matrix_t B(2,3);
+B = 1, 2, 3,
+    3, 4, 5;
+
+matrix_t C = A > B;
+matrix_t D = A <= -1;
+matrix_t E = 4 == A;
+matrix_t F = A != 4;
+
+tbblas_print(C);
+tbblas_print(D);
+tbblas_print(E);
+tbblas_print(F);
+```
+Output:
+```
+C = [2 x 3]
+          0           0           0 
+          1           1           1 
+
+D = [2 x 3]
+          1           1           1 
+          0           0           0 
+
+E = [2 x 3]
+          0           0           0 
+          1           0           0 
+
+F = [2 x 3]
+          1           1           1 
+          0           1           1 
+```
+
