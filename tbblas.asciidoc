@@ -331,6 +331,9 @@ C = [2 x 3]
 ```
 There are also some operations such as scalar addition and transposition``` trans() ```.
 ```cpp
+#include <tbblas/trans.hpp>
+#include <tbblas/arithmetic.hpp>
+...
 matrix_t C;
 C = A + 1;
 tbblas_print(C);
@@ -342,6 +345,9 @@ tbblas_print(D);
 Operations ``` max() ``` and ``` min() ```have the same parameter list, with the only difference that one is for maximum value and one is for minimum value. 
 
 ```cpp
+#include <tbblas/max.hpp>
+#include <tbblas/min.hpp>
+...
 matrix_t A(2,3);
 A = -1,-2,-3,
      4, 5, 6;
@@ -362,6 +368,7 @@ E = min(A, 0);
 tbblas_print(C);
 tbblas_print(D);
 tbblas_print(E);
+...
 ```
 Output:
 ```
@@ -430,6 +437,7 @@ Operations``` sum() ```can be used for adding all elements of a matrix all addin
 
 ```cpp
 #include <tbblas/math.cpp>
+#include <tbblas/arithmetic.hpp>
 ...
 matrix_t A(2,3);
 A = -3,-2,-1,
