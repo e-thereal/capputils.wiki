@@ -1,10 +1,11 @@
-*4.Training RBM using tbblas*
+## 4. Training RBM using tbblas
 
 
 Here we will introduce two ways based on tbblas in which you could implement RBM(Restricted Boltzmann Machines) training. One is implemented from scratch and the other is done using ``tbblas::deeplearn``, which includes some existed deep learning classes.
 
 
-*1).Training from scratch*
+### Training from scratch
+
 Before implementing RBM trainer, you need to know some basic ideas and algorithms about RBM. There have been plenty of tutorials on RBM and here we just recommend some for you.
 
 _http://deeplearning.net/tutorial/rbm.html_ basic idea on RBM
@@ -403,7 +404,7 @@ The part above is for calculating the negative gradient part and updating weight
 
 Now, we have succeeded in implementing RBM trainer from scratch. 
 
-*2).Training using tbblas::deeplearn classes*
+### Training using tbblas::deeplearn classes
 
 For now, the tbblas RBM class is still rather low level, so there is no "take my data and do what ever you want" function, but it has provided you with some basic operation function that you will need, like inferring hidden units, sampling hidden units, inferring visible units and so on, which for sure can save you a lot of time because you don't need to consider all the details included in implementing the code. 
 
