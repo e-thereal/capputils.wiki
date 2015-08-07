@@ -722,5 +722,6 @@ int main( int argc, char** argv)
   loaddata("train-images-idx3-ubyte", D);
 ```
   
+What a long part :). But this part has almost nothing to do with tbblas and you could realize how short the code left is for really training RBM. 
 
   
