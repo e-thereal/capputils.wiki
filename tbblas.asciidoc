@@ -829,3 +829,9 @@ for (size_t iRow = 0; iRow < numberofitems; ++iRow) {
 }
 
 ```
+
+```cpp
+// Make data binary by setting every value above the average to 1
+  D = D > sum(D) / D.count();
+```
+Because what we are going to train is binary version RBM, which means that both visible units and hidden units are binary type (0 or 1),  we need to binarize the data first so that we could assign it to visible units. 
