@@ -724,4 +724,6 @@ int main( int argc, char** argv)
   
 What a long part :). But this part has almost nothing to do with tbblas and you could realize how short the code left is for really training RBM. 
 
+```flip```function is for flipping the big endian integer in MNIST to little endian mode in order to get correct integer value in our machine. It integer in your computer is store in big endian, you probably don't need to use this flip function at all.
+
   
