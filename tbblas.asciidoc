@@ -193,7 +193,7 @@ size = 2 3
 ```
 *2.Moving Data Around*
 
-In tbblas, there's a way to load and store data in binary format, which is available to tensor type. You should notice that ``` matrix_t ``` is just a two-dimensional case of tensor.
+In tbblas, there's a way to load and store data in binary format, which is available to tensor type. You should notice that `` matrix_t `` is just a two-dimensional case of tensor.
 ```cpp
 #include <tbblas/serialize.hpp>
 ...
@@ -217,7 +217,7 @@ You can access part of elements of matrix using square brackets with index insid
 ```cpp
 tbblas_print(A[seq(0,0), seq(2,2)]);
 ```
-The first element in square bracket is the start position of elements that you want to take, and the second one is the size of matrix you want. In addition, ``` seq ```is actually a way to creat a``` sequence<int,dim> ```object.
+The first element in square bracket is the start position of elements that you want to take, and the second one is the size of matrix you want. In addition, `` seq ``is actually a way to creat a`` sequence<int,dim> ``object.
 
 Output:
 ```
@@ -236,7 +236,7 @@ B = column(A,0);
 tbblas_print(B);
 ...
 ```
-The second parameter of``` row() ```or``` column() ```is the index number of the row or column you want to extract.
+The second parameter of`` row() ``or`` column() ``is the index number of the row or column you want to extract.
 
 Output:
 ```
@@ -271,7 +271,7 @@ B = [3 x 3]
 Now you know how to load and save data in tbblas, put your data into matrices, etc. In this section, we'll introduce how to do computational operations on data.
 
 
-Matrix multiplication and element-wise multiplication are all available for matrices.``` prod() ```is for matrix multiplication and``` * ```is for element-wise multiplication.
+Matrix multiplication and element-wise multiplication are all available for matrices.`` prod() ``is for matrix multiplication and`` * ``is for element-wise multiplication.
 ```cpp
 #include <tbblas/tensor.hpp>
 #include <tbblas/io.hpp>
@@ -296,7 +296,7 @@ int main() {
   return 0;
 }
 ```
-For now, tbblas only supports GPU mode matrix to do``` prod() ```. The variable which decides on whether a matrix is stored in GPU or CPU is the third parameter in tensor, the bool parameter. True stands for GPU mode and false or no third parameter stands for CPU mode.
+For now, tbblas only supports GPU mode matrix to do`` prod() ``. The variable which decides on whether a matrix is stored in GPU or CPU is the third parameter in tensor, the bool parameter. True stands for GPU mode and false or no third parameter stands for CPU mode.
 
 Output:
 ```
@@ -308,10 +308,10 @@ C = [2 x 3]
           2           4           6 
           8          10          12 
 ```
-There are some other element-wise operations as well. Like``` / ```,``` abs() ``` for getting absolute value,``` exp() ``` for getting the base _e_ exponentiation of these elements,``` log() ``` for logarithm and so on.
+There are some other element-wise operations as well. Like`` / ``,`` abs() `` for getting absolute value,`` exp() `` for getting the base _e_ exponentiation of these elements,`` log() `` for logarithm and so on.
 
 
-Let's take``` / ``` and ``` abs() ```for instance.
+Let's take`` / `` and `` abs() ``for instance.
 ```cpp
 #include <tbblas/math.hpp>
 ...
@@ -336,7 +336,7 @@ C = [2 x 3]
           1           2           3 
           4           5           6 
 ```
-There are also some operations such as scalar addition and transposition``` trans() ```.
+There are also some operations such as scalar addition and transposition`` trans() ``.
 ```cpp
 #include <tbblas/trans.hpp>
 #include <tbblas/arithmetic.hpp>
@@ -349,7 +349,7 @@ matrix_t D = trans(C);
 tbblas_print(D);
 ```
 
-Operations ``` max() ``` and ``` min() ```have the same parameter list, with the only difference that one is for maximum value and one is for minimum value. 
+Operations `` max() `` and `` min() ``have the same parameter list, with the only difference that one is for maximum value and one is for minimum value. 
 
 ```cpp
 #include <tbblas/max.hpp>
@@ -400,7 +400,7 @@ E = [2 x 3]
 
 
 ```
-In tbblas, you could also do element-wise logical operations like ``` == ```, ``` > ```, ``` < ```, ``` > = ```,``` <= ```, ``` != ``` and so on. Both sides of these operators can be matrix or scalar.
+In tbblas, you could also do element-wise logical operations like `` == ``, `` > ``, `` < ``, `` > = ``,`` <= ``, `` != `` and so on. Both sides of these operators can be matrix or scalar.
 ```cpp
 #include <tbblas/comparisions.hpp>
 ...
@@ -440,7 +440,7 @@ F = [2 x 3]
           1           1           1 
           0           1           1 
 ```
-Operations``` sum() ```can be used for adding all elements of a matrix all adding all elements along one specific dimension. ``` floor() ``` is used for rounding value downwards to the nearest integer.(This name is actually a little bit confusing)
+Operations`` sum() ``can be used for adding all elements of a matrix all adding all elements along one specific dimension. `` floor() `` is used for rounding value downwards to the nearest integer.(This name is actually a little bit confusing)
 
 ```cpp
 #include <tbblas/sum.hpp>
@@ -461,7 +461,7 @@ tbblas_print(D);
 tbblas_print(E);
 tbblas_print(F);
 ```
-You could see that``` sum(A,0) ```is suming all elements along column and``` sum(A, 1) ``` is along row.
+You could see that`` sum(A,0) ``is suming all elements along column and`` sum(A, 1) `` is along row.
 
 Output:
 ```
@@ -517,7 +517,7 @@ In tbblas, the most important concepts are Expression, Proxy, Operation and Tens
 *4.Training RBM using tbblas*
 
 
-Here we will introduce two ways based on tbblas in which you could implement RBM(Restricted Boltzmann Machines) training. One is implemented from scratch and the other is done using ```tbblas::deeplearn```, which includes some existed deep learning classes.
+Here we will introduce two ways based on tbblas in which you could implement RBM(Restricted Boltzmann Machines) training. One is implemented from scratch and the other is done using ``tbblas::deeplearn``, which includes some existed deep learning classes.
 
 
 *1).Training from scratch*
@@ -724,7 +724,7 @@ int main( int argc, char** argv)
   
 What a long part :). But this part has almost nothing to do with tbblas and you could realize how short the code left is for really training RBM. 
 
-flip function is for flipping the big endian integer in MNIST to little endian mode in order to get correct integer value in our machine. It integer in your computer is store in big endian, you probably don't need to use this flip function at all.
+``flip()`` function is for flipping the big endian integer in MNIST to little endian mode in order to get correct integer value in our machine. It integer in your computer is store in big endian, you probably don't need to use this flip function at all.
 
 The only tiny part related to tbblas is where we load vector type data to tensor type for further processing.
 
@@ -741,9 +741,9 @@ for (size_t iRow = 0; iRow < numberofitems; ++iRow) {
 
 ```
 
-``` tensor.resize() ``` function is actually used for allocating the exact amount of memory you specify to this variable so that we could store data in it.
+`` tensor.resize() `` function is actually used for allocating the exact amount of memory you specify to this variable so that we could store data in it.
 
-```thrust::copy(buffer.begin(), buffer.end(), row(tensor, iRow).begin())``` allows you to transfer data from vector to tensor. The reason we do that instead of transfering whole data into tensor in this example is because the default storing order in tensor type is column-major order, so in order to transfer in row-major order, we could do that instead. (PS:There are also some other ways to achieve this goal)
+``thrust::copy(buffer.begin(), buffer.end(), row(tensor, iRow).begin())`` allows you to transfer data from vector to tensor. The reason we do that instead of transfering whole data into tensor in this example is because the default storing order in tensor type is column-major order, so in order to transfer in row-major order, we could do that instead. (PS:There are also some other ways to achieve this goal)
 
 *data training part*
 
@@ -843,7 +843,7 @@ for(int iEpoch = 0; iEpoch < epochCount; ++iEpoch) {
    for (int iSample = 0; iSample + batchSize <= sampleCount; iSample += batchSize) {
 ```
 
-This part is the main loop for training RBM. The outer loop means how many times we'll swipe all the data and inner loop stands for how many loops we need to swipe the whole database once. ```batchSize```stands for the number of data we use to update the performance of RBM once and ```sampleCount``` is the number of pictures in database (now every picture has been reshaped into a row of tensor).
+This part is the main loop for training RBM. The outer loop means how many times we'll swipe all the data and inner loop stands for how many loops we need to swipe the whole database once. ``batchSize``stands for the number of data we use to update the performance of RBM once and ``sampleCount`` is the number of pictures in database (now every picture has been reshaped into a row of tensor).
 
 ```cpp
 // Fixed momentum
