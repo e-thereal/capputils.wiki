@@ -741,8 +741,7 @@ for (size_t iRow = 0; iRow < numberofitems; ++iRow) {
 
 ``` tensor.resize() ```function is actually used for allocating the exact amount of memory you specify to this variable so that we could store data in it.
 
-```thrust::copy(buffer.begin(), buffer.end(), row(tensor, iRow).begin());```
-allows you to transfer data from vector to tensor. The reason we do that instead of transfering whole data into tensor in this example is because the default storing order in tensor type is column-major order, so in order to transfer in row-major order, we could do that instead. (PS:There are also some other ways to achieve this goal)
+thrust::copy(buffer.begin(), buffer.end(), row(tensor, iRow).begin()) allows you to transfer data from vector to tensor. The reason we do that instead of transfering whole data into tensor in this example is because the default storing order in tensor type is column-major order, so in order to transfer in row-major order, we could do that instead. (PS:There are also some other ways to achieve this goal)
 
 *data training part*
 
