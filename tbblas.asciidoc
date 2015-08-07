@@ -882,4 +882,17 @@ The part above is for calculating positive part gradient
       V2 = sigm(V2 + repeat(b, V2.size() / b.size()));
       error += dot(V - V2, V - V2) / V.size()[1];
 ```
-The part above is for calculating the reconstruction error in order to roughly measure the performance of RBM. The reconstruction error can help you adjust parameters like learning rate, momentum and so on. In general, the less error RBM has, the better it is, but it's not always the case. Sometimes
+The part above is for calculating the reconstruction error in order to roughly measure the performance of RBM. The reconstruction error can help you adjust parameters like learning rate, momentum and so on. In general, the less error RBM has, the better it is, but it's not always the case. Sometimes, low reconstruction error after too many epochs can probably suggest overfitting problem.
+
+```cpp
+// Gibbs sampling
+      H = H > randu_h();
+      V = prod(H, trans(W));
+      V = sigm(V + repeat(b, V.size() / b.size())) > randu_v();
+
+     // Infer hidden units
+      H = prod(V, W);
+      H = sigm(H + repeat(c, H.size() / c.size()));
+```
+In order to get the negative gradient part, theoratically we need to iterate the above operations infinite times. But practically in most cases, only one more Gibbs sampling operation is enough for getting the approximation of model distribution and this method is called CD-1(Contrasive Divergence-1).
+
