@@ -672,6 +672,55 @@ int main( int argc, char** argv)
 ```
 
 
-It would be a little bit hard for you to read the code above if it's your first time to use tbblas. But we're pretty sure that you will understand them all and are able to implement your own RBM easily if you follow this whole tutorial carefully.   
+It would be a little bit hard for you to read the code above if it's your first time to use tbblas. But we're pretty sure that you will understand them all and are able to implement your own RBM easily if you follow this whole tutorial carefully.
+
+OK, it's time to separate RBM trainer code into tiny parts and introduce what on earth they're doing now. 
+
+
+*data loading part*
+```cpp
+unsigned flip(unsigned input) {
+  return (input & 0xFF) << 24 | (input & 0xFF00) << 8 | (input & 0xFF0000) >> 8 | (input & 0xFF000000) >> 24;
+}
+
+template<class T, bool device>
+void loaddata(const std::string& datasetname, tbblas::tensor<T, 2, device>& tensor)
+{
+  using namespace tbblas;
+
+  // Open stream
+  std::ifstream in(datasetname.c_str(), std::ios_base::binary);
+  assert(in);
+  int magic_number, numberofitems, image_row, image_column;
+  in.read((char*)&magic_number, sizeof(magic_number));
+  assert(flip(magic_number) == 2051);
+
+  // Read number of images and image dimension
+  in.read((char*)&numberofitems, sizeof(numberofitems));
+  in.read((char*)&image_row, sizeof(image_row));
+  in.read((char*)&image_column, sizeof(image_column));
+
+  numberofitems = flip(numberofitems);
+  image_row = flip(image_row);
+  image_column = flip(image_column);
+
+  // Read data set and write images into the rows of the data matrix
+  tensor.resize(seq(numberofitems, image_row * image_column));
+  std::vector<unsigned char> buffer(image_row * image_column);
+  for (size_t iRow = 0; iRow < numberofitems; ++iRow) {
+    in.read((char*)&buffer[0], sizeof(char) * buffer.size());
+    thrust::copy(buffer.begin(), buffer.end(), row(tensor, iRow).begin());
+  }
+}
+
+int main( int argc, char** argv)
+{
+  using namespace tbblas;
+
+  // Read data from data set(specific for MNIST database)
+  tensor<float, 2> D;
+  loaddata("train-images-idx3-ubyte", D);
+```
+  
 
   
