@@ -834,4 +834,12 @@ for (size_t iRow = 0; iRow < numberofitems; ++iRow) {
 // Make data binary by setting every value above the average to 1
   D = D > sum(D) / D.count();
 ```
-Because what we are going to train is binary version RBM, which means that both visible units and hidden units are binary type (0 or 1),  we need to binarize the data first so that we could assign it to visible units. 
+Because what we are going to train is binary version RBM, which means that both visible units and hidden units are binary type (0 or 1),  we need to binarize the data first so that we could assign it to visible units. The code above is for this purpose. What the code does is that pixels that have higher intensity than average one are assigned to 1 and pixels whose intensity are lower than average are assigned to 0. 
+
+```cpp
+ for(int iEpoch = 0; iEpoch < epochCount; ++iEpoch) {
+    float error = 0;
+    for (int iSample = 0; iSample + batchSize <= sampleCount; iSample += batchSize) {
+```
+
+This part is the main loop for training RBM. The outer loop means how many times we'll swipe all the data and inner loop stands for how many loops we need to swipe the whole database once. ```batchSize```stands for the number of data we use to update the performance of RBM once and ```sampleCount``` is the number of pictures in database (now every picture has been reshaped into a row of tensor).
