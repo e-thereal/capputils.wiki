@@ -917,5 +917,9 @@ In order to get the negative gradient part, theoratically we need to iterate the
 The part above is for calculating the negative gradient part and updating weight matrix, visible units bias and hidden units bias. You could also see that we use weightdecay method with purpose of reducing overfitting, making hidden units smoother and more interpretable, "unsticking" hidden units and improving the mixing rate of the alternating Gibbs Markov chain.
 
 
-Now, we have succeded in implementing RBM trainer from scratch. Below are some experiment results from exactly the RBM trainer code above.
+Now, we have succeeded in implementing RBM trainer from scratch. 
+
+*2).Training using tbblas::deeplearn classes*
+
+For now, the tbblas RBM class is still rather low level, so there is no "take my data and do what ever you want" function, but it has provided you with some basic operation function that you will need, like inferring hidden units, sampling hidden units, inferring visible units and so on, which can save a lot of time because you don't need to consider every detail included in implementing the code. 
 
