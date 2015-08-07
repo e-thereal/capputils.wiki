@@ -896,3 +896,22 @@ The part above is for calculating the reconstruction error in order to roughly m
 ```
 In order to get the negative gradient part, theoratically we need to iterate the above operations infinite times. But practically in most cases, only one more Gibbs sampling operation is enough for getting the approximation of model distribution and this method is called CD-1(Contrasive Divergence-1).
 
+```cpp
+// (x_n)(mu_n)'
+      prods = prod(trans(V), H);
+
+      // Calculate the total activation of the hidden and visible units
+      visact = sum(V, 0);
+      hidact = sum(H, 0);
+
+      // Update the gradient
+      dW -= prods / V.size()[0];
+      db -= visact / V.size()[0];
+      dc -= hidact / V.size()[0];
+
+      // Update model
+      W += learningRate * (dW - weightDecay * W);
+      b += learningRate * db;
+      c += learningRate * dc;
+```
+The part above is for calculating the negative gradient part and updating weight matrix, visible units bias and hidden units bias. You could also see that we use weightdecay method to prevent value of weight matrix from exploding up.
