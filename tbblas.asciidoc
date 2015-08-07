@@ -921,5 +921,86 @@ Now, we have succeeded in implementing RBM trainer from scratch.
 
 *2).Training using tbblas::deeplearn classes*
 
-For now, the tbblas RBM class is still rather low level, so there is no "take my data and do what ever you want" function, but it has provided you with some basic operation function that you will need, like inferring hidden units, sampling hidden units, inferring visible units and so on, which can save a lot of time because you don't need to consider every detail included in implementing the code. 
+For now, the tbblas RBM class is still rather low level, so there is no "take my data and do what ever you want" function, but it has provided you with some basic operation function that you will need, like inferring hidden units, sampling hidden units, inferring visible units and so on, which for sure can save you a lot of time because you don't need to consider all the details included in implementing the code. 
+
+Let's first have a look at the code.
+
+```cpp
+/* Skip the part for getting data into D...*/
+
+// Calculating mean and stddev of dataset
+float data_mean, data_std;
+data_mean = sum(D) / D.count();
+data_std = sqrt(dot((D - data_mean), (D - data_mean)) / D.count());
+std::cout << "data mean: " << data_mean << " data_std: " << data_std;
+
+// gaussian units
+D = (D - data_mean) / data_std;
+
+tbblas::tensor<float, 2> mean(1,visibleCount), stddev(1,visibleCount);
+mean = data_mean * ones<float>(1, visibleCount);
+stddev = data_std * ones<float>(1,visibleCount);
+
+
+rbm_model<float> RBM_model;
+
+tbblas::tensor<float, 2> m = ones<float>(1, visibleCount);
+tbblas::tensor<float, 2> b = zeros<float>(1, visibleCount);
+tbblas::tensor<float, 2> c = zeros<float>(1, hiddenCount);
+tbblas::tensor<float, 2> W = standardDeviation * random_tensor<float, 2, false, normal<float> >(visibleCount, hiddenCount);
+
+RBM_model.set_weights(W);
+RBM_model.set_visible_bias(b);
+RBM_model.set_hidden_bias(c);
+RBM_model.set_mask(m);
+
+RBM_model.set_visibles_type(unit_type::Gaussian);
+RBM_model.set_hiddens_type(unit_type::Bernoulli);
+
+RBM_model.set_mean(mean);
+RBM_model.set_stddev(stddev);
+
+
+// Start main train loop
+for(int iEpoch = 0; iEpoch < epochCount; ++iEpoch) {
+
+error = 0;
+learningDecay = (float)getLearningDecay() / ((float)getLearningDecay() + (float)iEpoch);
+
+for (int iSample = 0; iSample + batchSize <= sampleCount; iSample += batchSize) {
+
+  V2 = V = D[seq(iSample, 0), seq(batchSize, visibleCount)];
+  RBM.visibles() = V;
+  RBM.init_dropout(dropout_rate);
+  RBM.infer_hiddens();
+
+  H = RBM.hiddens();
+  s = sum(H) / H.count();
+  if(iSample == 0) {
+    std::cout << "Hidden units average value" << s;
+  }
+
+  RBM.update_positive_gradient();
+
+  RBM.sample_hiddens();
+  RBM.sample_visibles();
+
+  RBM.infer_hiddens();
+  RBM.update_negative_gradient();
+
+  RBM.momentum_step(epsilonw * learningDecay, momentum, weightDecay);
+
+  error += sqrt(dot(RBM.visibles() - V2, RBM.visibles() - V2) / RBM.visibles().count());
+}
+
+std::cout << "Error at epoch " << iEpoch + 1 << " of " << epochCount << " = " << error / batchSize;
+}
+```
+
+In this implementation, the deeplearn classes you need are rbm_model and rbm. rbm_model is for setting some parameters, such as weights, visible bias, hidden bias, visible units type, hidden units type and so on. There are plenty of methods for you set these parameters, which you can see from the code above. After that, let's move on directly to the training part of RBM, where the main differences exist compared with implementation of RBM using basic tbblas operations.
+
+
+
+
+
 
