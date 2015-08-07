@@ -737,5 +737,6 @@ for (size_t iRow = 0; iRow < numberofitems; ++iRow) {
     thrust::copy(buffer.begin(), buffer.end(), row(tensor, iRow).begin());
   }
 ```
-```tensor.resize()```function is actually 
+```tensor.resize()```function is actually used for allocating the exact amount of memory you specify to this variable so that we could store data in it.
+
   
