@@ -1,4 +1,4 @@
-## 4. Training RBM using tbblas
+## Training RBM using tbblas
 
 
 Here we will introduce two ways based on tbblas in which you could implement RBM(Restricted Boltzmann Machines) training. One is implemented from scratch and the other is done using ``tbblas::deeplearn``, which includes some existed deep learning classes.
