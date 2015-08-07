@@ -481,7 +481,7 @@ std::cout << "Error at epoch " << iEpoch + 1 << " of " << epochCount << " = " <<
 }
 ```
 
-In this implementation, the deeplearn classes you need are ``rbm_model`` and ``rbm``. ``rbm_model`` is for setting some parameters, such as weights, visible bias, hidden bias, visible units type, hidden units type and so on. There are plenty of methods for you set these parameters, which you can see from the code above. After that, let's move on directly to the training part of RBM, where the main differences exist compared with implementation of RBM using basic tbblas operations.
+In this implementation, the deeplearn classes you need are ``rbm_model<T>`` and ``rbm<T>``. ``rbm_model<T>`` is for setting some parameters, such as weights, visible bias, hidden bias, visible units type, hidden units type and so on. There are plenty of methods for you set these parameters, which you can see from the code above. After that, let's move on directly to the training part of RBM, where the main differences exist compared with implementation of RBM using basic tbblas operations.
 
 ```cpp
 // Start main train loop
