@@ -1,8 +1,8 @@
 # Introduction
 
-The tbblas library provides the multidimenional datatype tensor, which is defined in the header file tbblas/tensor.hpp. In this tutorial, you will learn how to create tensors and how to do some basic operations on them. This tutorial follows mainly the Octave introduction from Andrew Ng's machine learning course on coursera.
+The tbblas library provides the multidimenional datatype tensor, which is defined in the header file ``tbblas/tensor.hpp``. In this tutorial, you will learn how to create tensors and how to do some basic operations on them. This tutorial follows mainly the Octave introduction from Andrew Ng's machine learning course on coursera.
 
-*1.Basic Operations*
+## 1. Basic Operations
 
 Let's start with matrices and some simple operations. In tbblas, a matrix is a two-dimensional tensor. The following code defines a 3x2 matrix A, initializes the matrix with some values and shows the values on the command line.
 
@@ -191,7 +191,7 @@ Output:
 ```
 size = 2 3
 ```
-*2.Moving Data Around*
+## 2. Moving Data Around
 
 In tbblas, there's a way to load and store data in binary format, which is available to tensor type. You should notice that `` matrix_t `` is just a two-dimensional case of tensor.
 ```cpp
@@ -266,7 +266,7 @@ B = [3 x 3]
           1           1           1 
           2           3           4 
 ```
-*3.Computing Data*
+## 3. Computing Data
 
 Now you know how to load and save data in tbblas, put your data into matrices, etc. In this section, we'll introduce how to do computational operations on data.
 
