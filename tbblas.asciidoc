@@ -70,7 +70,7 @@ int main() {
   return 0;
 }
 ```
-The ``` <float> ``` beside ``` ones ``` is actually specifying the type of a single element.
+The `` <float> `` beside `` ones `` is actually specifying the type of a single element.
 
 Output:
 ```
@@ -176,7 +176,7 @@ A = [5 x 5]
           0           0           0           1           0 
           0           0           0           0           1 
 ```
-Let's build a matrix A, with dimension 2 x 3. We can return its size using ``` size() ``` and it actually introduces another type``` sequence<T,dim> ``` for storing 1-D vector.
+Let's build a matrix A, with dimension 2 x 3. We can return its size using `` size() `` and it actually introduces another type`` sequence<T,dim> `` for storing 1-D vector.
 ```cpp
 #include <tbblas/sequence.hpp>
 ...
