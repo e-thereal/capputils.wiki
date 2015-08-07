@@ -524,9 +524,152 @@ Here we will introduce two ways based on tbblas in which you could implement RBM
 Before implementing RBM trainer, you need to know some basic ideas and algorithms about RBM. There have been plenty of tutorials on RBM and here we just recommend some for you.
 
 _http://deeplearning.net/tutorial/rbm.html_ basic idea on RBM
+
 _https://www.cs.toronto.edu/~hinton/absps/guideTR.pdf_ a practical guide to training RBM
 
 
+After reading something related to RBM, it would be easier to follow what we will say below.
+
+In this section, we will train a simple binary RBM on MNIST database. You just need to change loading data function and some training codes if you want to train a more complex version of RBM. In order to leave you with an impression that how simple it would be to implement RBM using tbblas, we first put the whole code for RBM trainer below. The only extra thing you need to do so that this code could be compiled and run smoothly is downloading MNIST database. The address and the code are attached below.
+
+_http://yann.lecun.com/exdb/mnist/_ the MNIST database
+
+
+```cpp
+#include <tbblas/tensor.hpp>
+#include <tbblas/linalg.hpp>
+#include <tbblas/math.hpp>
+#include <tbblas/io.hpp>
+#include <tbblas/reshape.hpp>
+#include <tbblas/random.hpp>
+#include <tbblas/zeros.hpp>
+#include <tbblas/repeat.hpp>
+#include <fstream>
+
+unsigned flip(unsigned input) {
+  return (input & 0xFF) << 24 | (input & 0xFF00) << 8 | (input & 0xFF0000) >> 8 | (input & 0xFF000000) >> 24;
+}
+
+template<class T, bool device>
+void loaddata(const std::string& datasetname, tbblas::tensor<T, 2, device>& tensor)
+{
+  using namespace tbblas;
+
+  // Open stream
+  std::ifstream in(datasetname.c_str(), std::ios_base::binary);
+  assert(in);
+  int magic_number, numberofitems, image_row, image_column;
+  in.read((char*)&magic_number, sizeof(magic_number));
+  assert(flip(magic_number) == 2051);
+
+  // Read number of images and image dimension
+  in.read((char*)&numberofitems, sizeof(numberofitems));
+  in.read((char*)&image_row, sizeof(image_row));
+  in.read((char*)&image_column, sizeof(image_column));
+
+  numberofitems = flip(numberofitems);
+  image_row = flip(image_row);
+  image_column = flip(image_column);
+
+  // Read data set and write images into the rows of the data matrix
+  tensor.resize(seq(numberofitems, image_row * image_column));
+  std::vector<unsigned char> buffer(image_row * image_column);
+  for (size_t iRow = 0; iRow < numberofitems; ++iRow) {
+    in.read((char*)&buffer[0], sizeof(char) * buffer.size());
+    thrust::copy(buffer.begin(), buffer.end(), row(tensor, iRow).begin());
+  }
+}
+
+int main( int argc, char** argv)
+{
+  using namespace tbblas;
+
+  // Read data from data set(specific for MNIST database)
+  tensor<float, 2> D;
+  loaddata("train-images-idx3-ubyte", D);
+
+  // Make data binary by setting every value above the average to 1
+  D = D > sum(D) / D.count();
+
+  // Initialize some hyper-parameters
+  const int sampleCount = D.size()[0], visibleCount = D.size()[1], hiddenCount = 128;
+  const int batchSize = 128, epochCount = 100;
+  const float learningRate = 0.003, weightDecay = 0.0002, momentum = 0.9;
+
+  // Initialize model (initial weights are sampled from a normal distribution of zero mean and standard deviation of 0.0002
+  tbblas::tensor<float, 2, true> W = 0.0002 * random_tensor<float, 2, true, normal<float> >(visibleCount, hiddenCount);
+  tbblas::tensor<float, 2, true> b = zeros<float>(1, visibleCount);
+  tbblas::tensor<float, 2, true> c = zeros<float>(1, hiddenCount);
+
+  // Variables required for training
+  tensor<float, 2, true> V, V2, H, dW = zeros<float>(W.size()), db = zeros<float>(b.size()), dc = zeros<float>(c.size());
+  tensor<float, 2, true> prods, visact, hidact;
+  random_tensor2<float, 2, true, uniform<float> > randu_v(batchSize, visibleCount), randu_h(batchSize, hiddenCount);
+
+  // Start main train loop
+  for(int iEpoch = 0; iEpoch < epochCount; ++iEpoch) {
+    float error = 0;
+    for (int iSample = 0; iSample + batchSize <= sampleCount; iSample += batchSize) {
+
+      // Fixed momentum
+      dW = momentum * dW, db = momentum * db, dc = momentum * dc;
+
+      // Copy current mini-batch to the GPU
+      V = D[seq(iSample, 0), seq(batchSize, visibleCount)];
+
+      // Infer hidden units: H = sigm(VW + c)
+      H = prod(V, W);
+      H = sigm(H + repeat(c, H.size() / c.size()));
+
+      // (x_n)(mu_n)'
+      prods = prod(trans(V), H);
+
+      // Calculate the total activation of the hidden and visible units
+      visact = sum(V, 0);
+      hidact = sum(H, 0);
+
+      // Update the gradient
+      dW += prods / V.size()[0];
+      db += visact / V.size()[0];
+      dc += hidact / V.size()[0];
+
+      // Calculate reconstruction error
+      V2 = prod(H, trans(W));
+      V2 = sigm(V2 + repeat(b, V2.size() / b.size()));
+      error += dot(V - V2, V - V2) / V.size()[1];
+
+      // Gibbs sampling
+      H = H > randu_h();
+      V = prod(H, trans(W));
+      V = sigm(V + repeat(b, V.size() / b.size())) > randu_v();
+
+      // Infer hidden units
+      H = prod(V, W);
+      H = sigm(H + repeat(c, H.size() / c.size()));
+
+      // (x_n)(mu_n)'
+      prods = prod(trans(V), H);
+
+      // Calculate the total activation of the hidden and visible units
+      visact = sum(V, 0);
+      hidact = sum(H, 0);
+
+      // Update the gradient
+      dW -= prods / V.size()[0];
+      db -= visact / V.size()[0];
+      dc -= hidact / V.size()[0];
+
+      // Update model
+      W += learningRate * (dW - weightDecay * W);
+      b += learningRate * db;
+      c += learningRate * dc;
+    }
+    std::cout << "Error at epoch " << iEpoch + 1 << " of " << epochCount << " = " << (sqrt(error / sampleCount)) << std::endl;
+  }
+
+  return 0;
+}
+```
   
 
   
