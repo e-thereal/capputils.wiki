@@ -678,6 +678,7 @@ OK, it's time to separate RBM trainer code into tiny parts and introduce what on
 
 
 *data loading part*
+
 ```cpp
 unsigned flip(unsigned input) {
   return (input & 0xFF) << 24 | (input & 0xFF00) << 8 | (input & 0xFF0000) >> 8 | (input & 0xFF000000) >> 24;
@@ -712,7 +713,6 @@ void loaddata(const std::string& datasetname, tbblas::tensor<T, 2, device>& tens
     thrust::copy(buffer.begin(), buffer.end(), row(tensor, iRow).begin());
   }
 }
-
 int main( int argc, char** argv)
 {
   using namespace tbblas;
@@ -720,7 +720,6 @@ int main( int argc, char** argv)
   // Read data from data set(specific for MNIST database)
   tensor<float, 2> D;
   loaddata("train-images-idx3-ubyte", D);
-
 ```
   
 What a long part :). But this part has almost nothing to do with tbblas and you could realize how short the code left is for really training RBM. 
@@ -728,6 +727,7 @@ What a long part :). But this part has almost nothing to do with tbblas and you 
 ``` flip ``` function is for flipping the big endian integer in MNIST to little endian mode in order to get correct integer value in our machine. It integer in your computer is store in big endian, you probably don't need to use this flip function at all.
 
 The only tiny part related to tbblas is where we load vector type data to tensor type for further processing.
+
 
 ```cpp
 // Read data set and write images into the rows of the data matrix
