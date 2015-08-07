@@ -726,4 +726,16 @@ What a long part :). But this part has almost nothing to do with tbblas and you 
 
 ```flip```function is for flipping the big endian integer in MNIST to little endian mode in order to get correct integer value in our machine. It integer in your computer is store in big endian, you probably don't need to use this flip function at all.
 
+The only tiny part related to tbblas is where we load vector type data to tensor type for further processing.
+
+```cpp
+// Read data set and write images into the rows of the data matrix
+tensor.resize(seq(numberofitems, image_row * image_column));
+std::vector<unsigned char> buffer(image_row * image_column);
+for (size_t iRow = 0; iRow < numberofitems; ++iRow) {
+    in.read((char*)&buffer[0], sizeof(char) * buffer.size());
+    thrust::copy(buffer.begin(), buffer.end(), row(tensor, iRow).begin());
+  }
+```
+```tensor.resize()```function is actually 
   
