@@ -739,4 +739,89 @@ for (size_t iRow = 0; iRow < numberofitems; ++iRow) {
 ```
 ```tensor.resize()```function is actually used for allocating the exact amount of memory you specify to this variable so that we could store data in it.
 
-```thrust::copy(buffer.begin(), buffer.end(), row(tensor, iRow).begin());```allows you to transfer data from vector to tensor. The reason we do that instead of transfering whole data into tensor in this example is because the default storing order in tensor type is column-major order, so in order to transfer in row-major order, we could do that instead. (PS:There are also some other ways to achieve this goal)  
+```thrust::copy(buffer.begin(), buffer.end(), row(tensor, iRow).begin());```allows you to transfer data from vector to tensor. The reason we do that instead of transfering whole data into tensor in this example is because the default storing order in tensor type is column-major order, so in order to transfer in row-major order, we could do that instead. (PS:There are also some other ways to achieve this goal)
+
+*data training part*
+```cpp
+// Make data binary by setting every value above the average to 1
+  D = D > sum(D) / D.count();
+
+  // Initialize some hyper-parameters
+  const int sampleCount = D.size()[0], visibleCount = D.size()[1], hiddenCount = 128;
+  const int batchSize = 128, epochCount = 100;
+  const float learningRate = 0.003, weightDecay = 0.0002, momentum = 0.9;
+
+  // Initialize model (initial weights are sampled from a normal distribution of zero mean and standard deviation of 0.0002
+  tbblas::tensor<float, 2, true> W = 0.0002 * random_tensor<float, 2, true, normal<float> >(visibleCount, hiddenCount);
+  tbblas::tensor<float, 2, true> b = zeros<float>(1, visibleCount);
+  tbblas::tensor<float, 2, true> c = zeros<float>(1, hiddenCount);
+
+  // Variables required for training
+  tensor<float, 2, true> V, V2, H, dW = zeros<float>(W.size()), db = zeros<float>(b.size()), dc = zeros<float>(c.size());
+  tensor<float, 2, true> prods, visact, hidact;
+  random_tensor2<float, 2, true, uniform<float> > randu_v(batchSize, visibleCount), randu_h(batchSize, hiddenCount);
+
+  // Start main train loop
+  for(int iEpoch = 0; iEpoch < epochCount; ++iEpoch) {
+    float error = 0;
+    for (int iSample = 0; iSample + batchSize <= sampleCount; iSample += batchSize) {
+
+      // Fixed momentum
+      dW = momentum * dW, db = momentum * db, dc = momentum * dc;
+
+      // Copy current mini-batch to the GPU
+      V = D[seq(iSample, 0), seq(batchSize, visibleCount)];
+
+      // Infer hidden units: H = sigm(VW + c)
+      H = prod(V, W);
+      H = sigm(H + repeat(c, H.size() / c.size()));
+
+      // (x_n)(mu_n)'
+      prods = prod(trans(V), H);
+
+      // Calculate the total activation of the hidden and visible units
+      visact = sum(V, 0);
+      hidact = sum(H, 0);
+
+      // Update the gradient
+      dW += prods / V.size()[0];
+      db += visact / V.size()[0];
+      dc += hidact / V.size()[0];
+
+      // Calculate reconstruction error
+      V2 = prod(H, trans(W));
+      V2 = sigm(V2 + repeat(b, V2.size() / b.size()));
+      error += dot(V - V2, V - V2) / V.size()[1];
+
+      // Gibbs sampling
+      H = H > randu_h();
+      V = prod(H, trans(W));
+      V = sigm(V + repeat(b, V.size() / b.size())) > randu_v();
+
+      // Infer hidden units
+      H = prod(V, W);
+      H = sigm(H + repeat(c, H.size() / c.size()));
+
+      // (x_n)(mu_n)'
+      prods = prod(trans(V), H);
+
+      // Calculate the total activation of the hidden and visible units
+      visact = sum(V, 0);
+      hidact = sum(H, 0);
+
+      // Update the gradient
+      dW -= prods / V.size()[0];
+      db -= visact / V.size()[0];
+      dc -= hidact / V.size()[0];
+
+      // Update model
+      W += learningRate * (dW - weightDecay * W);
+      b += learningRate * db;
+      c += learningRate * dc;
+    }
+    std::cout << "Error at epoch " << iEpoch + 1 << " of " << epochCount << " = " << (sqrt(error / sampleCount)) << std::endl;
+  }
+
+  return 0;
+}
+```
