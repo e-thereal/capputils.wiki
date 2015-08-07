@@ -670,6 +670,8 @@ int main( int argc, char** argv)
   return 0;
 }
 ```
-  
+
+
+It would be a little bit hard for you to read the code above if it's your first time to use tbblas. But we're pretty sure that you will understand them all and are able to implement your own RBM easily if you follow this whole tutorial carefully.   
 
   
