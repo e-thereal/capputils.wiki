@@ -1035,7 +1035,7 @@ for (int iSample = 0; iSample + batchSize <= sampleCount; iSample += batchSize) 
 std::cout << "Error at epoch " << iEpoch + 1 << " of " << epochCount << " = " << error / batchSize;
 }
 ```
-The way you can transfer your data into visible units of rbm class is ```RBM.visibles() = V;```. This is validate because the return type of rbm::visibles() is a reference to its protected variable, V. The other methods do exactly what their names are, such as ```infer_hiddens()``` and ```update_positive_gradient()```. The final update method is called ```rbm::momentum_step(...) ```. Actually it also has a different final updating method called ``` rbm::adadelta_step(...) ``` which uses different updating tricks. The detailed implementation of these methods can be found in tbblas/deeplearn/rbm.hpp, which can help you figure them out better.
+The way you can transfer your data into visible units of rbm class is ``RBM.visibles() = V;``. This is validate because the return type of rbm::visibles() is a reference to its protected variable, V. The other methods do exactly what their names are, such as ``infer_hiddens()`` and ``update_positive_gradient()``. The final update method is called ``rbm::momentum_step(...) ``. Actually it also has a different final updating method called `` rbm::adadelta_step(...) `` which uses different updating tricks. The detailed implementation of these methods can be found in tbblas/deeplearn/rbm.hpp, which can help you figure them out better.
 
 
 
