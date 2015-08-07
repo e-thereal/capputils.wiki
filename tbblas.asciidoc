@@ -513,3 +513,14 @@ There are many other operations in tbblas and it would be too long for an introd
 
 
 In tbblas, the most important concepts are Expression, Proxy, Operation and Tensor. There are also other types like sequence and complex which are used for some particular uses. Among the four concepts, tensor is the only one for which data memory is allocated. Expression, Proxy and Operation can be considered as some definitions on how to operate on Tensor. Only if a concept is assigned to a tensor, new memory will be allocated for it. In the function list, there are some detailed instructions on which concept can be used in which function. 
+
+*4.Training RBM using tbblas*
+
+
+Here we will introduce two ways based on tbblas in which you could implement RBM training. One is implemented from scratch and the other is done using ```tbblas::deeplearn```, which includes some existed deep learning classes.
+
+
+*1).Training from scratch*
+
+
+  
