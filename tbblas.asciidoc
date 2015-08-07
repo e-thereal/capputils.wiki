@@ -914,4 +914,8 @@ In order to get the negative gradient part, theoratically we need to iterate the
       b += learningRate * db;
       c += learningRate * dc;
 ```
-The part above is for calculating the negative gradient part and updating weight matrix, visible units bias and hidden units bias. You could also see that we use weightdecay method to prevent value of weight matrix from exploding up.
+The part above is for calculating the negative gradient part and updating weight matrix, visible units bias and hidden units bias. You could also see that we use weightdecay method with purpose of reducing overfitting, making hidden units smoother and more interpretable, "unsticking" hidden units and improving the mixing rate of the alternating Gibbs Markov chain.
+
+
+Now, we have succeded in implementing RBM trainer from scratch. Below are some experiment results from exactly the RBM trainer code above.
+
