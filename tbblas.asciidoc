@@ -730,6 +730,7 @@ The only tiny part related to tbblas is where we load vector type data to tensor
 
 
 ```cpp
+
 // Read data set and write images into the rows of the data matrix
 tensor.resize(seq(numberofitems, image_row * image_column));
 std::vector<unsigned char> buffer(image_row * image_column);
@@ -737,11 +738,12 @@ for (size_t iRow = 0; iRow < numberofitems; ++iRow) {
     in.read((char*)&buffer[0], sizeof(char) * buffer.size());
     thrust::copy(buffer.begin(), buffer.end(), row(tensor, iRow).begin());
   }
+
 ```
 
-``` tensor.resize() ```function is actually used for allocating the exact amount of memory you specify to this variable so that we could store data in it.
+``` tensor.resize() ``` function is actually used for allocating the exact amount of memory you specify to this variable so that we could store data in it.
 
-thrust::copy(buffer.begin(), buffer.end(), row(tensor, iRow).begin()) allows you to transfer data from vector to tensor. The reason we do that instead of transfering whole data into tensor in this example is because the default storing order in tensor type is column-major order, so in order to transfer in row-major order, we could do that instead. (PS:There are also some other ways to achieve this goal)
+```thrust::copy(buffer.begin(), buffer.end(), row(tensor, iRow).begin())``` allows you to transfer data from vector to tensor. The reason we do that instead of transfering whole data into tensor in this example is because the default storing order in tensor type is column-major order, so in order to transfer in row-major order, we could do that instead. (PS:There are also some other ways to achieve this goal)
 
 *data training part*
 
@@ -836,11 +838,48 @@ thrust::copy(buffer.begin(), buffer.end(), row(tensor, iRow).begin()) allows you
 Because what we are going to train is binary version RBM, which means that both visible units and hidden units are binary type (0 or 1),  we need to binarize the data first so that we could assign it to visible units. The code above is for this purpose. What the code does is that pixels that have higher intensity than average one are assigned to 1 and pixels whose intensity are lower than average are assigned to 0. 
 
 ```cpp
- for(int iEpoch = 0; iEpoch < epochCount; ++iEpoch) {
-    float error = 0;
-    for (int iSample = 0; iSample + batchSize <= sampleCount; iSample += batchSize) {
+for(int iEpoch = 0; iEpoch < epochCount; ++iEpoch) {
+   float error = 0;
+   for (int iSample = 0; iSample + batchSize <= sampleCount; iSample += batchSize) {
 ```
 
 This part is the main loop for training RBM. The outer loop means how many times we'll swipe all the data and inner loop stands for how many loops we need to swipe the whole database once. ```batchSize```stands for the number of data we use to update the performance of RBM once and ```sampleCount``` is the number of pictures in database (now every picture has been reshaped into a row of tensor).
 
+```cpp
+// Fixed momentum
+     dW = momentum * dW, db = momentum * db, dc = momentum * dc;
+```
+This part is used for accelerating the learning speed when confronting a long gentle slope and for avoiding stucking in some local maximum.
 
+```cpp
+// Copy current mini-batch to the GPU
+      V = D[seq(iSample, 0), seq(batchSize, visibleCount)];
+
+      // Infer hidden units: H = sigm(VW + c)
+      H = prod(V, W);
+      H = sigm(H + repeat(c, H.size() / c.size()));
+```
+The part above is for reading some data into GPU memory and infer hidden units based on visible units.
+
+```cpp
+// (x_n)(mu_n)'
+      prods = prod(trans(V), H);
+
+      // Calculate the total activation of the hidden and visible units
+      visact = sum(V, 0);
+      hidact = sum(H, 0);
+
+      // Update the gradient
+      dW += prods / V.size()[0];
+      db += visact / V.size()[0];
+      dc += hidact / V.size()[0];
+```
+The part above is for calculating positive part gradient
+
+```cpp
+// Calculate reconstruction error
+      V2 = prod(H, trans(W));
+      V2 = sigm(V2 + repeat(b, V2.size() / b.size()));
+      error += dot(V - V2, V - V2) / V.size()[1];
+```
+The part above is for calculating the reconstruction error in order to roughly measure the performance of RBM. The reconstruction error can help you adjust parameters like learning rate, momentum and so on. In general, the less error RBM has, the better it is, but it's not always the case. Sometimes
