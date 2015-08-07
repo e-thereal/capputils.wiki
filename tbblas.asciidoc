@@ -724,7 +724,7 @@ int main( int argc, char** argv)
   
 What a long part :). But this part has almost nothing to do with tbblas and you could realize how short the code left is for really training RBM. 
 
-``` flip ``` function is for flipping the big endian integer in MNIST to little endian mode in order to get correct integer value in our machine. It integer in your computer is store in big endian, you probably don't need to use this flip function at all.
+flip function is for flipping the big endian integer in MNIST to little endian mode in order to get correct integer value in our machine. It integer in your computer is store in big endian, you probably don't need to use this flip function at all.
 
 The only tiny part related to tbblas is where we load vector type data to tensor type for further processing.
 
@@ -741,7 +741,7 @@ for (size_t iRow = 0; iRow < numberofitems; ++iRow) {
 
 ``` tensor.resize() ```function is actually used for allocating the exact amount of memory you specify to this variable so that we could store data in it.
 
-``` thrust::copy(buffer.begin(), buffer.end(), row(tensor, iRow).begin()); ```allows you to transfer data from vector to tensor. The reason we do that instead of transfering whole data into tensor in this example is because the default storing order in tensor type is column-major order, so in order to transfer in row-major order, we could do that instead. (PS:There are also some other ways to achieve this goal)
+```thrust::copy(buffer.begin(), buffer.end(), row(tensor, iRow).begin());```allows you to transfer data from vector to tensor. The reason we do that instead of transfering whole data into tensor in this example is because the default storing order in tensor type is column-major order, so in order to transfer in row-major order, we could do that instead. (PS:There are also some other ways to achieve this goal)
 
 *data training part*
 
@@ -827,7 +827,6 @@ for (size_t iRow = 0; iRow < numberofitems; ++iRow) {
 
   return 0;
 }
-
 ```
 
 ```cpp
@@ -843,3 +842,5 @@ Because what we are going to train is binary version RBM, which means that both 
 ```
 
 This part is the main loop for training RBM. The outer loop means how many times we'll swipe all the data and inner loop stands for how many loops we need to swipe the whole database once. ```batchSize```stands for the number of data we use to update the performance of RBM once and ```sampleCount``` is the number of pictures in database (now every picture has been reshaped into a row of tensor).
+
+
