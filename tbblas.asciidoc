@@ -517,10 +517,16 @@ In tbblas, the most important concepts are Expression, Proxy, Operation and Tens
 *4.Training RBM using tbblas*
 
 
-Here we will introduce two ways based on tbblas in which you could implement RBM training. One is implemented from scratch and the other is done using ```tbblas::deeplearn```, which includes some existed deep learning classes.
+Here we will introduce two ways based on tbblas in which you could implement RBM(Restricted Boltzmann Machines) training. One is implemented from scratch and the other is done using ```tbblas::deeplearn```, which includes some existed deep learning classes.
 
 
 *1).Training from scratch*
+Before implementing RBM trainer, you need to know some basic ideas and algorithms about RBM. There have been plenty of tutorials on RBM and here we just recommend some for you.
 
+_http://deeplearning.net/tutorial/rbm.html_ basic idea on RBM
+_https://www.cs.toronto.edu/~hinton/absps/guideTR.pdf_ a practical guide to training RBM
+
+
+  
 
   
